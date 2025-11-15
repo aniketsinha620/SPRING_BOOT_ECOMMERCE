@@ -4,6 +4,7 @@ import com.ecommerce.project.config.AppConstants;
 import com.ecommerce.project.payload.ProductDTO;
 import com.ecommerce.project.payload.ProductResponse;
 import com.ecommerce.project.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class ProductController {
     ProductService productService;
 
     @PostMapping("/admin/categories/{categoryId}/product")
-    public ResponseEntity<ProductDTO> addProduct(@RequestBody ProductDTO product,
+    public ResponseEntity<ProductDTO> addProduct(@Valid @RequestBody ProductDTO product,
                                                  @PathVariable Long categoryId){
         ProductDTO productDTO = productService.addProduct(categoryId, product);
         return new ResponseEntity<>(productDTO, HttpStatus.CREATED);
@@ -64,6 +65,7 @@ public class ProductController {
 
     @PutMapping("/admin/product/{productId}")
     public ResponseEntity<ProductDTO> editProduct(
+            @Valid
             @PathVariable Long productId,
             @RequestBody ProductDTO productDTO
     ){

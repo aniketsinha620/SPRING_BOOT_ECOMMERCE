@@ -51,6 +51,21 @@ public class ProductServiceImpl implements ProductService {
                 .orElseThrow(()->
                         new ResourceNotFoundException("Category","categoryId",categoryId));
 
+        boolean isProductAlreadyRegistered=false;
+
+        List<Product> productsUnderCatgeory=category.getProduct();
+
+        for(Product ele : productsUnderCatgeory){
+            if(ele.getProductName().equals(product.getProductName())){
+                isProductAlreadyRegistered=true;
+                break;
+            }
+        }
+
+        if(isProductAlreadyRegistered){
+            throw  new APIException("Product Already Registered");
+        }
+
         product.setCategory(category);
         product.setImage("dafault.png");
         double specialPrice=product.getPrice()-
